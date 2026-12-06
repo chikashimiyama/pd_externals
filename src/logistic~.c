@@ -4,7 +4,7 @@
 #include <math.h>
 #include <stdlib.h>
 
-#ifdef NT
+#ifdef _MSC_VER
 #pragma warning( disable : 4244 )
 #pragma warning( disable : 4305 )
 #endif
@@ -103,8 +103,8 @@ t_int *logistic_perform(t_int *w)
 			distorted = pow(head, hold);
 		}
 		 
-		*curve++;
-		*coef++;
+		curve++;
+		coef++;
 			   
 		*out++ = previous + distorted * gap;
 	}

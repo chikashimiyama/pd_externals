@@ -24,7 +24,7 @@ jobs:
           unzip -q "$RUNNER_TEMP/pd.zip" -d "$RUNNER_TEMP"
 
       - name: Build
-        run: make PDINCLUDEDIR="$RUNNER_TEMP/pd-${PD_VERSION}/src"
+        run: make WERROR=1 PDINCLUDEDIR="$RUNNER_TEMP/pd-${PD_VERSION}/src"
 
       - name: Package
         run: make install PDINCLUDEDIR="$RUNNER_TEMP/pd-${PD_VERSION}/src" PDLIBDIR="$GITHUB_WORKSPACE/dist"
@@ -58,7 +58,7 @@ jobs:
           echo "PD_SDK=$tmp/pd-${PD_VERSION}" >> "$GITHUB_ENV"
 
       - name: Build
-        run: make PDDIR="$PD_SDK"
+        run: make WERROR=1 PDDIR="$PD_SDK"
 
       - name: Package
         run: make install PDDIR="$PD_SDK" PDLIBDIR="$(cygpath -u "$GITHUB_WORKSPACE")/dist"

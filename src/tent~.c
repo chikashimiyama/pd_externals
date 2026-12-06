@@ -4,7 +4,7 @@
 #include <math.h>
 #include <stdlib.h>
 
-#ifdef NT
+#ifdef _MSC_VER
 #pragma warning( disable : 4244 )
 #pragma warning( disable : 4305 )
 #endif
@@ -28,6 +28,9 @@ typedef struct _tent
 
 static void *tent_new(t_symbol *s, int argc, t_atom *argv)
 {
+    (void)s;
+    (void)argc;
+    (void)argv;
 
 	t_tent*x = (t_tent*)pd_new(tent_class);
 	inlet_new(&x->x_obj, &x->x_obj.ob_pd, &s_signal, &s_signal);
@@ -108,8 +111,8 @@ t_int *tent_perform(t_int *w)
 			distorted = pow(head, hold);
 		}
 		 
-		*curve++;
-		*coef++;
+		curve++;
+		coef++;
 			   
 		*out++ = previous + distorted * gap;
 	}

@@ -4,7 +4,7 @@
 #include <math.h>
 #include <stdlib.h>
 
-#ifdef NT
+#ifdef _MSC_VER
 #pragma warning( disable : 4244 )
 #pragma warning( disable : 4305 )
 #endif
@@ -33,7 +33,6 @@ static void *greater_new(void)
 
 t_int *greater_perform(t_int *w)
 {
-	t_greater *x = (t_greater*)(w[1]);
     t_sample *in = (t_sample *)(w[2]);
     t_sample *thresh = (t_sample *)(w[3]);
     t_sample *out = (t_sample *)(w[4]);

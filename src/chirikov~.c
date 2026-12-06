@@ -4,7 +4,7 @@
 #include <math.h>
 #include <stdlib.h>
 
-#ifdef NT
+#ifdef _MSC_VER
 #pragma warning( disable : 4244 )
 #pragma warning( disable : 4305 )
 #endif
@@ -72,7 +72,7 @@ t_int *chirikov_perform(t_int *w)
 	t_float hold = x->x_hold;
 	
 	t_float sr = x->x_sr;
-	t_float co1,co2,mag;
+	t_float co1;
 	
 	int n = (int)(w[7]);
 	float step,cfrq, distorted;
@@ -130,8 +130,8 @@ t_int *chirikov_perform(t_int *w)
 		}
 		
 
-		*curve++;
-		*coef1++;
+		curve++;
+		coef1++;
 
 		*out1++ = distorted * gapx + previousx;
 		*out2++ = distorted * gapy + previousy;

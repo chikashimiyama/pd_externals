@@ -4,7 +4,7 @@
 #include <math.h>
 #include <stdlib.h>
 
-#ifdef NT
+#ifdef _MSC_VER
 #pragma warning( disable : 4244 )
 #pragma warning( disable : 4305 )
 #endif
@@ -122,9 +122,9 @@ t_int *henon_perform(t_int *w)
 		}
 		
 
-		*curve++;
-		*coef1++;
-		*coef2++;
+		curve++;
+		coef1++;
+		coef2++;
 
 		*out1++ = distorted * gapx + previousx;
 		*out2++ = distorted * gapy + previousy;

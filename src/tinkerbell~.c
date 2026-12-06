@@ -4,7 +4,7 @@
 #include <math.h>
 #include <stdlib.h>
 
-#ifdef NT
+#ifdef _MSC_VER
 #pragma warning( disable : 4244 )
 #pragma warning( disable : 4305 )
 #endif
@@ -129,11 +129,11 @@ t_int *tinkerbell_perform(t_int *w)
 		}
 		
 
-		*curve++;
-		*coef1++;
-		*coef2++;
-		*coef3++;
-		*coef4++;
+		curve++;
+		coef1++;
+		coef2++;
+		coef3++;
+		coef4++;
 
 		*out1++ = distorted * gapx + previousx;
 		*out2++ = distorted * gapy + previousy;
