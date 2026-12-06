@@ -12,7 +12,22 @@
 #X obj 179 265 r record;
 #X obj 186 69 r ramp;
 #X obj 161 174 logistic~;
-#X obj 36 144 unsig~ 30;
+#N canvas 0 50 260 200 unsig 0;
+#X obj 20 20 inlet~;
+#X obj 120 20 inlet;
+#X obj 120 50 loadbang;
+#X obj 120 110 metro 30;
+#X obj 20 140 snapshot~;
+#X obj 20 170 outlet;
+#X msg 120 80 1;
+#X text 20 80 vanilla unsig~;
+#X connect 0 0 4 0;
+#X connect 1 0 3 1;
+#X connect 2 0 6 0;
+#X connect 3 0 4 0;
+#X connect 4 0 5 0;
+#X connect 6 0 3 0;
+#X restore 36 144 pd unsig 30;
 #X obj 36 189 vsl 15 128 0 1 0 0 empty empty empty 0 -9 0 10 -262144
 -1 -1 4497 1;
 #X obj 186 120 line~;
