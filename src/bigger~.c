@@ -132,10 +132,8 @@ void bigger_tilde_setup(void)
 
     class_addmethod(bigger_class, (t_method)bigger_dsp, gensym("dsp"), 0);
     CLASS_MAINSIGNALIN(bigger_class, t_bigger, x_f);
-    class_sethelpsymbol(bigger_class, gensym("sigbinops"));
     scalarbigger_class = class_new(gensym("bigger~"), 0, 0, sizeof(t_scalarbigger), 0, 0);
     CLASS_MAINSIGNALIN(scalarbigger_class, t_scalarbigger, x_f);
     class_addmethod(scalarbigger_class, (t_method)scalarbigger_dsp, gensym("dsp"),
         0);
-    class_sethelpsymbol(scalarbigger_class, gensym("sigbinops"));
 }

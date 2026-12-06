@@ -110,6 +110,5 @@ void gate_tilde_setup(void)
     gate_class = class_new(gensym("gate~"), (t_newmethod)gate_new, 0, sizeof(t_gate), 0, A_GIMME, 0);
     class_addmethod(gate_class, (t_method)gate_dsp, gensym("dsp"), 0);
     CLASS_MAINSIGNALIN(gate_class, t_gate, x_f);
-    class_sethelpsymbol(gate_class, gensym("sigbinops"));
 
 }

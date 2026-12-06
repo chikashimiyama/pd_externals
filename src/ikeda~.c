@@ -166,5 +166,4 @@ void ikeda_tilde_setup(void)
 
     class_addmethod(ikeda_class, (t_method)ikeda_dsp, gensym("dsp"), 0);
     CLASS_MAINSIGNALIN(ikeda_class, t_ikeda, x_f);
-    class_sethelpsymbol(ikeda_class, gensym("sigbinops"));
 }

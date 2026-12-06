@@ -161,5 +161,4 @@ void henon_tilde_setup(void)
 
     class_addmethod(henon_class, (t_method)henon_dsp, gensym("dsp"), 0);
     CLASS_MAINSIGNALIN(henon_class, t_henon, x_f);
-    class_sethelpsymbol(henon_class, gensym("sigbinops"));
 }

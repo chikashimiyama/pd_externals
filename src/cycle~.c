@@ -138,5 +138,4 @@ void cycle_tilde_setup(void)
 
     class_addmethod(cycle_class, (t_method)cycle_dsp, gensym("dsp"), 0);
     CLASS_MAINSIGNALIN(cycle_class, t_cycle, x_f);
-    class_sethelpsymbol(cycle_class, gensym("sigbinops"));
 }

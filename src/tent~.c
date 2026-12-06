@@ -140,5 +140,4 @@ void tent_tilde_setup(void)
 
     class_addmethod(tent_class, (t_method)tent_dsp, gensym("dsp"), 0);
     CLASS_MAINSIGNALIN(tent_class, t_tent, x_f);
-    class_sethelpsymbol(tent_class, gensym("sigbinops"));
 }
