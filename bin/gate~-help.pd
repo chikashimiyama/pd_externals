@@ -44,10 +44,11 @@
 #X obj 197 415 phasor~ 444;
 #X obj 207 451 *~ 0.1;
 #X obj 136 338 abs~;
-#X obj 139 298 rand~;
+#X obj 139 298 crand~;
 #X obj 143 257 sig~ 5;
 #X obj 135 413 +~ 1;
 #X text 19 448 3 random A-B panner;
+#X obj 196 270 sig~ 1;
 #X connect 0 0 7 0;
 #X connect 0 0 8 0;
 #X connect 0 0 9 0;
@@ -94,3 +95,4 @@
 #X connect 43 0 42 0;
 #X connect 44 0 43 0;
 #X connect 45 0 37 0;
+#X connect 47 0 43 1;
