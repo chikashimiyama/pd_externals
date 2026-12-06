@@ -9,7 +9,7 @@
 #X msg 120 130 set 0;
 #X obj 20 200 snapshot~;
 #X floatatom 20 230 6 0 0 0 - - - 0;
-#X text 20 280 Each output sample is the previous output plus the current input. 'set <float>' sets the accumulator. Connect a signal to the inlet.;
+#X text 20 280 Each output sample is the previous output plus the current input. 'set <float>' sets the accumulator. The inlet takes a signal or a float (constant input).;
 #X msg 20 370 \; pd dsp 1;
 #X msg 130 370 \; pd dsp 0;
 #X text 20 410 Turn DSP on to see the outputs update.;
