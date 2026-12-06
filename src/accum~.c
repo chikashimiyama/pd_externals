@@ -12,37 +12,41 @@ static t_class *accum_class;
 typedef struct _accum
 {
     t_object x_obj;
-    t_sample x_f;
+    t_float x_f;     /* scalar input when no signal is connected */
+    t_sample x_acc;  /* running sum */
 } t_accum;
 
 void accum_set(t_accum *x, t_floatarg g)
 {
-    x->x_f = g;
+    x->x_acc = g;
 }
 
-static void *accum_new(void)
+static void *accum_new(t_symbol *s, int argc, t_atom *argv)
 {
-
+    (void)s;
+    (void)argc;
+    (void)argv;
     t_accum *x = (t_accum *)pd_new(accum_class);
     outlet_new(&x->x_obj, &s_signal);
-    x->x_f = 1;
+    x->x_f = 0;
+    x->x_acc = 0;
     return (x);
 }
 
 t_int *accum_perform(t_int *w)
 {
-    t_sample* acp = (t_sample *)(w[1]);
+    t_accum *x = (t_accum *)(w[1]);
     t_sample *in = (t_sample *)(w[2]);
     t_sample *out = (t_sample *)(w[3]);
     int i,n = (int)(w[4]);
-    t_sample ac = *acp;
+    t_sample ac = x->x_acc;
 
     for(i = 0;i< n;i++)
 	{
-		out[i] = in[i] + ac;
-		ac =  out[i];
+		ac += in[i];
+		out[i] = ac;
 	}
-    *acp = ac;
+    x->x_acc = ac;
     return (w+5);
 }
 
@@ -50,7 +54,7 @@ t_int *accum_perform(t_int *w)
 
 static void accum_dsp(t_accum *x, t_signal **sp)
 {
-    dsp_add(accum_perform, 4, &x->x_f, sp[0]->s_vec, sp[1]->s_vec, sp[0]->s_n);
+    dsp_add(accum_perform, 4, x, sp[0]->s_vec, sp[1]->s_vec, sp[0]->s_n);
 }
 
 

@@ -53,7 +53,7 @@ Output `1` where the comparison is true, `0` otherwise. `bigger~`, `smaller~` an
 
 | Object | Description |
 |---|---|
-| `accum~` | Running sum of the input signal. `set <float>` sets the accumulator. |
+| `accum~` | Running sum of the input (signal, or a float as constant input), starting at 0. `set <float>` sets the accumulator. |
 | `decay~` | Envelope follower with instant attack: follows rises immediately, and on falls moves toward the input by the right-inlet factor each sample (0 = hold, 1 = follow immediately). |
 | `gate~ N` | Routes the right-inlet signal to one of N outlets, chosen by the left-inlet signal (1…N; 0 = all outlets silent). |
 
