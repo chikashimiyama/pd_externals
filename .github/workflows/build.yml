@@ -1,0 +1,88 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  PD_VERSION: 0.55-2
+
+jobs:
+  macos:
+    name: macOS (Apple Silicon)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Download Pd (headers)
+        run: |
+          curl -sfL -o "$RUNNER_TEMP/pd.zip" "https://msp.ucsd.edu/Software/pd-${PD_VERSION}.msw.zip"
+          unzip -q "$RUNNER_TEMP/pd.zip" -d "$RUNNER_TEMP"
+
+      - name: Build
+        run: make PDINCLUDEDIR="$RUNNER_TEMP/pd-${PD_VERSION}/src"
+
+      - name: Package
+        run: make install PDINCLUDEDIR="$RUNNER_TEMP/pd-${PD_VERSION}/src" PDLIBDIR="$GITHUB_WORKSPACE/dist"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pd_externals-macos-arm64
+          path: dist/pd_externals
+
+  windows:
+    name: Windows (x64)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          install: make unzip curl mingw-w64-x86_64-gcc
+
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Download Pd (headers and pd.dll)
+        run: |
+          tmp="$(cygpath -u "$RUNNER_TEMP")"
+          curl -sfL -o "$tmp/pd.zip" "https://msp.ucsd.edu/Software/pd-${PD_VERSION}.msw.zip"
+          unzip -q "$tmp/pd.zip" -d "$tmp"
+          echo "PD_SDK=$tmp/pd-${PD_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: make PDDIR="$PD_SDK"
+
+      - name: Package
+        run: make install PDDIR="$PD_SDK" PDLIBDIR="$(cygpath -u "$GITHUB_WORKSPACE")/dist"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pd_externals-windows-x64
+          path: dist/pd_externals
+
+  bundle:
+    name: Bundle all platforms
+    needs: [macos, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pd_externals-*
+          merge-multiple: true
+          path: pd_externals
+
+      - name: List contents
+        run: ls -l pd_externals
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pd_externals
+          path: pd_externals

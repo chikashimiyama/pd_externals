@@ -13,12 +13,14 @@ typedef struct _gate
 {
     t_object x_obj;
     t_int x_i;
+    t_float x_f;
 } t_gate;
 
 static void *gate_new(t_symbol *s, int argc, t_atom *argv)
 {
 	int i;
 	t_gate *x = (t_gate *)pd_new(gate_class);
+    x->x_f = 0;
 
     if (argc > 1) post("gate~: extra arguments ignored");
 	else if(argc == 0){
@@ -106,7 +108,7 @@ void gate_tilde_setup(void)
 {
     gate_class = class_new(gensym("gate~"), (t_newmethod)gate_new, 0, sizeof(t_gate), 0, A_GIMME, 0);
     class_addmethod(gate_class, (t_method)gate_dsp, gensym("dsp"), 0);
-    CLASS_MAINSIGNALIN(gate_class, t_gate, x_i);
+    CLASS_MAINSIGNALIN(gate_class, t_gate, x_f);
     class_sethelpsymbol(gate_class, gensym("sigbinops"));
 
 }
