@@ -4,7 +4,7 @@
 #include <math.h>
 #include <stdlib.h>
 
-#ifdef NT
+#ifdef _MSC_VER
 #pragma warning( disable : 4244 )
 #pragma warning( disable : 4305 )
 #endif
@@ -49,8 +49,8 @@ t_int *decay_perform(t_int *w)
             *out = prev - ((prev - f) * *factor);
         }
         prev = *out;
-        *out++;
-        *factor++;
+        out++;
+        factor++;
     }
     x->x_previous = prev;
     return (w+6);

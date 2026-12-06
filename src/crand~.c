@@ -4,7 +4,7 @@
 #include <math.h>
 #include <stdlib.h>
 
-#ifdef NT
+#ifdef _MSC_VER
 #pragma warning( disable : 4244 )
 #pragma warning( disable : 4305 )
 #endif
@@ -90,7 +90,7 @@ t_int *crand_perform(t_int *w)
 			distorted = pow(head, hold);
 		}
 		 
-		*curve++;
+		curve++;
 
 		*out++ = previous + distorted * gap;
 

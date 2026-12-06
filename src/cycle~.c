@@ -7,7 +7,7 @@
 #define PI 3.14159265
 #define TPI PI * 2
 
-#ifdef NT
+#ifdef _MSC_VER
 #pragma warning( disable : 4244 )
 #pragma warning( disable : 4305 )
 #endif
@@ -109,9 +109,9 @@ t_int *cycle_perform(t_int *w)
 			distorted = pow(head, hold);
 		}
 		 
-		*curve++;
-		*coef1++;
-		*coef2++;
+		curve++;
+		coef1++;
+		coef2++;
 
 		*out++ = previous + distorted * gap;
 	}

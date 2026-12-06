@@ -1,7 +1,7 @@
 /* code by Chikashi Miyama 2009 */
 
 #include "m_pd.h"
-#ifdef NT
+#ifdef _MSC_VER
 #pragma warning( disable : 4244 )
 #pragma warning( disable : 4305 )
 #endif
@@ -18,6 +18,7 @@ typedef struct _gate
 
 static void *gate_new(t_symbol *s, int argc, t_atom *argv)
 {
+    (void)s;
 	int i;
 	t_gate *x = (t_gate *)pd_new(gate_class);
     x->x_f = 0;

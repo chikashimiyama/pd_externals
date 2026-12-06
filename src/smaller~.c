@@ -1,7 +1,7 @@
 /* code by Chikashi Miyama 2009 */
 
 #include "m_pd.h"
-#ifdef NT
+#ifdef _MSC_VER
 #pragma warning( disable : 4244 )
 #pragma warning( disable : 4305 )
 #endif
@@ -24,6 +24,7 @@ typedef struct _scalarsmaller
 
 static void *smaller_new(t_symbol *s, int argc, t_atom *argv)
 {
+    (void)s;
     if (argc > 1) post("smaller~: extra arguments ignored");
     if (argc) // compared with arg 1
     {
@@ -111,6 +112,7 @@ void dsp_add_smaller(t_sample *in1, t_sample *in2, t_sample *out, int n)
 
 static void smaller_dsp(t_smaller *x, t_signal **sp)
 {
+    (void)x;
     dsp_add_smaller(sp[0]->s_vec, sp[1]->s_vec, sp[2]->s_vec, sp[0]->s_n);
 }
 

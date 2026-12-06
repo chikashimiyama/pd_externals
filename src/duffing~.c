@@ -4,7 +4,7 @@
 #include <math.h>
 #include <stdlib.h>
 
-#ifdef NT
+#ifdef _MSC_VER
 #pragma warning( disable : 4244 )
 #pragma warning( disable : 4305 )
 #endif
@@ -31,6 +31,9 @@ typedef struct _duffing
 
 static void *duffing_new(t_symbol *s, int argc, t_atom *argv)
 {
+    (void)s;
+    (void)argc;
+    (void)argv;
 
 	t_duffing*x = (t_duffing*)pd_new(duffing_class);
 	inlet_new(&x->x_obj, &x->x_obj.ob_pd, &s_signal, &s_signal);
@@ -122,9 +125,9 @@ t_int *duffing_perform(t_int *w)
 		}
 		
 
-		*curve++;
-		*coef1++;
-		*coef2++;
+		curve++;
+		coef1++;
+		coef2++;
 
 		*out1++ = distorted * gapx + previousx;
 		*out2++ = distorted * gapy + previousy;

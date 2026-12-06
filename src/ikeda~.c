@@ -4,7 +4,7 @@
 #include <math.h>
 #include <stdlib.h>
 
-#ifdef NT
+#ifdef _MSC_VER
 #pragma warning( disable : 4244 )
 #pragma warning( disable : 4305 )
 #endif
@@ -128,8 +128,8 @@ t_int *ikeda_perform(t_int *w)
 		}
 		
 
-		*curve++;
-		*coef1++;
+		curve++;
+		coef1++;
 
 		*out1++ = distorted * gapx + previousx;
 		*out2++ = distorted * gapy + previousy;
