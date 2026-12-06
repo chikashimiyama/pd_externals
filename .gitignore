@@ -1,0 +1,10 @@
+*.o
+*.pd_darwin
+*.pd_linux
+*.d_fat
+*.d_amd64
+*.d_arm64
+*.l_amd64
+*.l_arm64
+*.m_amd64
+*.dll
