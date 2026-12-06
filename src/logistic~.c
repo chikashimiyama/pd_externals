@@ -132,5 +132,4 @@ void logistic_tilde_setup(void)
 
     class_addmethod(logistic_class, (t_method)logistic_dsp, gensym("dsp"), 0);
     CLASS_MAINSIGNALIN(logistic_class, t_logistic, x_f);
-    class_sethelpsymbol(logistic_class, gensym("sigbinops"));
 }

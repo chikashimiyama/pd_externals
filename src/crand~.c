@@ -119,5 +119,4 @@ void crand_tilde_setup(void)
 
     class_addmethod(crand_class, (t_method)crand_dsp, gensym("dsp"), 0);
     CLASS_MAINSIGNALIN(crand_class, t_crand, x_f);
-    class_sethelpsymbol(crand_class, gensym("sigbinops"));
 }

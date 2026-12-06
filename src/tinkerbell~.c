@@ -172,5 +172,4 @@ void tinkerbell_tilde_setup(void)
 
     class_addmethod(tinkerbell_class, (t_method)tinkerbell_dsp, gensym("dsp"), 0);
     CLASS_MAINSIGNALIN(tinkerbell_class, t_tinkerbell, x_f);
-    class_sethelpsymbol(tinkerbell_class, gensym("sigbinops"));
 }

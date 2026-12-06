@@ -58,5 +58,4 @@ void greater_tilde_setup(void)
 
     class_addmethod(greater_class, (t_method)greater_dsp, gensym("dsp"), 0);
     CLASS_MAINSIGNALIN(greater_class, t_greater, x_f);
-    class_sethelpsymbol(greater_class, gensym("sigbinops"));
 }

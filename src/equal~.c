@@ -132,10 +132,8 @@ void equal_tilde_setup(void)
 
     class_addmethod(equal_class, (t_method)equal_dsp, gensym("dsp"), 0);
     CLASS_MAINSIGNALIN(equal_class, t_equal, x_f);
-    class_sethelpsymbol(equal_class, gensym("sigbinops"));
     scalarequal_class = class_new(gensym("equal~"), 0, 0, sizeof(t_scalarequal), 0, 0);
     CLASS_MAINSIGNALIN(scalarequal_class, t_scalarequal, x_f);
     class_addmethod(scalarequal_class, (t_method)scalarequal_dsp, gensym("dsp"),
         0);
-    class_sethelpsymbol(scalarequal_class, gensym("sigbinops"));
 }

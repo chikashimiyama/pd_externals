@@ -168,5 +168,4 @@ void chirikov_tilde_setup(void)
 
     class_addmethod(chirikov_class, (t_method)chirikov_dsp, gensym("dsp"), 0);
     CLASS_MAINSIGNALIN(chirikov_class, t_chirikov, x_f);
-    class_sethelpsymbol(chirikov_class, gensym("sigbinops"));
 }

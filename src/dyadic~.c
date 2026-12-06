@@ -159,5 +159,4 @@ void dyadic_tilde_setup(void)
 
     class_addmethod(dyadic_class, (t_method)dyadic_dsp, gensym("dsp"), 0);
     CLASS_MAINSIGNALIN(dyadic_class, t_dyadic, x_f);
-    class_sethelpsymbol(dyadic_class, gensym("sigbinops"));
 }

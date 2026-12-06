@@ -164,5 +164,4 @@ void duffing_tilde_setup(void)
 
     class_addmethod(duffing_class, (t_method)duffing_dsp, gensym("dsp"), 0);
     CLASS_MAINSIGNALIN(duffing_class, t_duffing, x_f);
-    class_sethelpsymbol(duffing_class, gensym("sigbinops"));
 }

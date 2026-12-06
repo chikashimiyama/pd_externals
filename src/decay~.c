@@ -68,5 +68,4 @@ void decay_tilde_setup(void)
 
     class_addmethod(decay_class, (t_method)decay_dsp, gensym("dsp"), 0);
     CLASS_MAINSIGNALIN(decay_class, t_decay, x_factor);
-    class_sethelpsymbol(decay_class, gensym("sigbinops"));
 }

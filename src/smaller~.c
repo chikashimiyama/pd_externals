@@ -132,10 +132,8 @@ void smaller_tilde_setup(void)
 
     class_addmethod(smaller_class, (t_method)smaller_dsp, gensym("dsp"), 0);
     CLASS_MAINSIGNALIN(smaller_class, t_smaller, x_f);
-    class_sethelpsymbol(smaller_class, gensym("sigbinops"));
     scalarsmaller_class = class_new(gensym("smaller~"), 0, 0, sizeof(t_scalarsmaller), 0, 0);
     CLASS_MAINSIGNALIN(scalarsmaller_class, t_scalarsmaller, x_f);
     class_addmethod(scalarsmaller_class, (t_method)scalarsmaller_dsp, gensym("dsp"),
         0);
-    class_sethelpsymbol(scalarsmaller_class, gensym("sigbinops"));
 }
